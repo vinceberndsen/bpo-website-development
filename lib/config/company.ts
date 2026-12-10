@@ -144,12 +144,12 @@ export const brandMessaging: Record<Locale, BrandMessaging> = {
     secondaryLine: 'Existing vacancies in Athens and across Greece, and practical guidance on settling in.',
     heroHeadline: 'Your next career move could be in Athens.',
     heroCopy:
-      'Relavique helps Dutch-, German-, Norwegian- and English-speaking professionals find existing job openings in Athens and across Greece — and understand what it takes to build a life there.',
+      'Relavique helps Dutch-, German-, Norwegian-, Turkish-, Hebrew- and English-speaking professionals find existing job openings in Athens and across Greece — and understand what it takes to build a life there.',
     primaryCta: 'Register your interest',
     secondaryCta: 'See how it works',
     finalCtaBody: 'Ready to explore a career in Greece?',
     metaDescription:
-      'Find existing jobs in Athens and across Greece. Relavique helps Dutch-, German-, Norwegian- and English-speaking professionals start a career and a new life in Greece.',
+      'Find existing jobs in Athens and across Greece. Relavique helps Dutch-, German-, Norwegian-, Turkish-, Hebrew- and English-speaking professionals start a career and a new life in Greece.',
   },
   nl: {
     descriptor: 'Boutique klantenservice-operaties',

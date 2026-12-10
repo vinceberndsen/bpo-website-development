@@ -16,6 +16,8 @@ export const languageOptionKeys = [
   'germanSwitzerland',
   'germanAustria',
   'norwegian',
+  'turkish',
+  'hebrew',
   'english',
   'other',
 ] as const

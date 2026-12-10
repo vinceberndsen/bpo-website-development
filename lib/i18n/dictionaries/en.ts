@@ -48,7 +48,7 @@ export const en = {
     markets: {
       title: 'Languages and countries',
       description:
-        'Relavique works with Dutch, German, Norwegian and English speakers from the Netherlands, Belgium, Germany, Switzerland, Austria, Norway and beyond.',
+        'Relavique works with Dutch, German, Norwegian, Turkish, Hebrew and English speakers from the Netherlands, Belgium, Germany, Switzerland, Austria, Norway and beyond. Other languages on request.',
     },
     about: {
       title: `About ${company.name}`,
@@ -100,7 +100,7 @@ export const en = {
 
   footer: {
     proposition:
-      'Relavique helps Dutch-, German-, Norwegian- and English-speaking professionals find existing jobs in Athens and across Greece, and understand what it takes to build a life there.',
+      'Relavique helps Dutch-, German-, Norwegian-, Turkish-, Hebrew- and English-speaking professionals find existing jobs in Athens and across Greece, and understand what it takes to build a life there.',
     statusNote: `${company.name} is a brand in preparation.`,
     statusLink: 'Company status',
     pagesHeading: 'Company',
@@ -148,7 +148,7 @@ export const en = {
       label: 'What Relavique offers',
       items: [
         'Existing vacancies in Athens and Greece',
-        'Dutch, German, Norwegian and English',
+        'Dutch, German, Norwegian, Turkish, Hebrew and English',
         'Practical guidance on moving and settling',
         'Never a fee for candidates',
       ],
@@ -260,6 +260,14 @@ export const en = {
         { title: 'Dutch and Belgian professionals', body: 'Dutch speakers from the Netherlands and Dutch-speaking Belgium.' },
         { title: 'German-speaking professionals', body: 'From Germany, Switzerland and Austria.' },
         { title: 'Norwegian professionals', body: 'Native or fluent Norwegian speakers.' },
+        {
+          title: 'Turkish-speaking professionals',
+          body: 'Multilingual professionals with strong Turkish and English. Availability depends on current employer vacancies.',
+        },
+        {
+          title: 'Hebrew-speaking professionals',
+          body: 'Multilingual professionals with strong Hebrew and English. Availability depends on current employer vacancies.',
+        },
         { title: 'English speakers with a second language', body: 'English speakers with another strong language. Other languages on request.' },
       ],
       note: 'Right-to-work and residence requirements apply. EU and EEA citizens can generally work in Greece; others need the appropriate permits.',
@@ -282,7 +290,7 @@ export const en = {
         },
         {
           q: 'Do I need a visa or work permit?',
-          a: 'EU and EEA citizens can generally live and work in Greece, with registration requirements after arrival. Others need the appropriate residence and work permits. This is general information, not legal advice; check official sources for your situation.',
+          a: 'Citizens of EU and EEA countries can generally work in Greece, with registration requirements after arrival. Candidates from other countries, including Turkey and Israel, usually need the right residence and work authorisation, which is arranged with the employer and the Greek authorities. Relavique does not provide legal or immigration advice; check official sources for your situation. Remote roles also require you to live in Greece.',
         },
         {
           q: 'Does Relavique charge candidates a fee?',
@@ -444,6 +452,8 @@ export const en = {
         { title: 'German — Switzerland', body: 'Speakers from Switzerland with fluent standard German.' },
         { title: 'German — Austria', body: 'Native or fluent German speakers from Austria.' },
         { title: 'Norwegian', body: 'Native or fluent Norwegian speakers.' },
+        { title: 'Turkish', body: 'Native or fluent Turkish speakers, ideally with strong English. Availability depends on current vacancies.' },
+        { title: 'Hebrew', body: 'Native or fluent Hebrew speakers, ideally with strong English. Availability depends on current vacancies.' },
         { title: 'English', body: 'English speakers, ideally with another strong language.' },
       ],
     },
@@ -544,7 +554,7 @@ export const en = {
     },
     employers: {
       title: 'Employers',
-      intro: 'Do you have real vacancies in Greece for Dutch-, German-, Norwegian- or English-speaking professionals? Tell us about them.',
+      intro: 'Do you have real vacancies in Greece for Dutch-, German-, Norwegian-, Turkish-, Hebrew- or English-speaking professionals? Tell us about them.',
     },
     aside: {
       title: 'What happens next',
@@ -605,6 +615,8 @@ export const en = {
         germanSwitzerland: 'German — Switzerland',
         germanAustria: 'German — Austria',
         norwegian: 'Norwegian',
+        turkish: 'Turkish',
+        hebrew: 'Hebrew',
         english: 'English',
         other: 'Other',
       },
@@ -625,7 +637,8 @@ export const en = {
         citizenship: 'Citizenship',
         citizenshipHint: 'Used only to give general right-to-work guidance.',
         languages: 'Languages and proficiency',
-        languagesHint: 'For example: Dutch – native, German – fluent, English – fluent.',
+        languagesHint:
+          'For example: Dutch – native, German – fluent, English – fluent. We focus on Dutch, German, Norwegian, Turkish, Hebrew and English; other languages are welcome.',
         experience: 'Relevant experience',
         experienceHint: 'Briefly describe customer-service, support, office or related experience.',
         location: 'Preferred location',

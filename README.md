@@ -1,6 +1,6 @@
 # Relavique website
 
-Website for **Relavique — Careers in Greece for multilingual professionals**. Relavique helps Dutch-, German-, Norwegian- and English-speaking professionals find existing job openings at employers in Athens and across Greece, and points them to practical help for moving. It does not run its own contact centre or offer managed support teams.
+Website for **Relavique — Careers in Greece for multilingual professionals**. Relavique helps Dutch-, German-, Norwegian-, Turkish-, Hebrew- and English-speaking professionals find existing job openings at employers in Athens and across Greece, and points them to practical help for moving. It does not run its own contact centre or offer managed support teams.
 
 > **Dutch content describes the previous B2B concept and is outdated. Do not re-enable until retranslated from the new English content.**
 
@@ -53,7 +53,8 @@ pnpm build   # production build (also runs the type check)
 - `supportedLocales` in `lib/i18n/config.ts` lists the languages the code can handle (`en`, `nl`, `nb`, `sv`, `da`, `fi`). `locales` lists the **published** ones — currently only `en`.
 - Only published locales get routes, appear in the language selector (hidden while there is just one), the sitemap and hreflang. A request for an unpublished prefix such as `/nl/about` redirects to `/en/about`.
 - `nl.ts` and the non-English entries in `brandMessaging` are **outdated drafts** describing the previous B2B concept. They are kept untouched but not served. `nl.ts` is typed against a separate `LegacyDictionary` type so English changes never break the build.
-- Candidate languages (Dutch; German for Germany, Switzerland and Austria — Swiss German dialect not assumed; Norwegian; English; others on request) are separate from website languages.
+- Candidate languages (Dutch; German for Germany, Switzerland and Austria — Swiss German dialect not assumed; Norwegian; Turkish; Hebrew; English; others on request) are separate from website languages.
+- Turkish and Hebrew are recruited languages in the English copy only. A Hebrew site version would need right-to-left layout support (dir=rtl and logical CSS properties). A Turkish site version needs native review. Neither is planned yet.
 - Translation plan: (1) sign off English copy, (2) retranslate `nl.ts` from `en.ts` and switch it back to the `Dictionary` type, (3) native review, (4) add `nl` to `locales` in `lib/i18n/config.ts` (one-line change) and remove the `/nl` redirect behaviour by virtue of the locale being published. Then nb, de as needed.
 
 ## Photography
