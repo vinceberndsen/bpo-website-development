@@ -1,33 +1,34 @@
 import type { StaticImageData } from 'next/image'
-import agentHeadset from '@/public/images/agent-headset.jpg'
 import athensAcropolis from '@/public/images/athens-acropolis.jpg'
+import athensCobblestoneStreet from '@/public/images/athens-cobblestone-street.jpg'
+import athensLycabettus from '@/public/images/athens-lycabettus.jpg'
+import athensMarketOlives from '@/public/images/athens-market-olives.jpg'
 import athensStreet from '@/public/images/athens-street.jpg'
 import athensView from '@/public/images/athens-view.jpg'
-import backofficeDesk from '@/public/images/backoffice-desk.jpg'
-import conferenceThree from '@/public/images/conference-three.jpg'
-import headsetLaptop from '@/public/images/headset-laptop.jpg'
+import donousaHarbour from '@/public/images/donousa-harbour.jpg'
 import laptopWork from '@/public/images/laptop-work.jpg'
-import opsComputers from '@/public/images/ops-computers.jpg'
-import pairTable from '@/public/images/pair-table.jpg'
+import paleochoraCoastRoad from '@/public/images/paleochora-coast-road.jpg'
+import pargaBay from '@/public/images/parga-bay.jpg'
 
 /**
- * Image manifest. All photographs are free images from Unsplash, served from images.unsplash.com
- * (not Unsplash+), downloaded at 1800px wide and stored locally in /public/images.
+ * Image manifest. All photographs are free (non-Unsplash+) images from Unsplash, downloaded at
+ * 1800px wide and stored locally in /public/images. Source pages, photographers, "premium: false"
+ * status and the Greek locations below were verified against the Unsplash API in December 2026.
  * Licence: Unsplash License (https://unsplash.com/license) — free commercial use, no attribution
  * required. Re-confirm each source page before launch, as licence terms can change.
  *
- * Subjects are stock models and locations. They are not our employees, clients or offices,
+ * Subjects are stock models and locations. People shown are not candidates, staff or clients,
  * and alt text is written to describe the scene rather than imply otherwise.
  * Alt text lives in the translation files under `images`.
  */
 export type ImageKey =
   | 'hero'
-  | 'dedicated'
-  | 'customerCare'
-  | 'specialist'
-  | 'backOffice'
-  | 'howItWorks'
-  | 'markets'
+  | 'neighbourhood'
+  | 'coast'
+  | 'roadTrip'
+  | 'market'
+  | 'remoteWork'
+  | 'island'
   | 'athensView'
   | 'athensAcropolis'
   | 'athensStreet'
@@ -39,6 +40,8 @@ export type ManifestEntry = {
   photographer: string
   photographerProfile: string
   licence: string
+  /** Location as recorded on the Unsplash photo page, or null when the page lists none. */
+  location: string | null
   placement: string
 }
 
@@ -46,33 +49,56 @@ const UNSPLASH_LICENCE = 'Unsplash License (free commercial use) — https://uns
 
 export const imageManifest: Record<ImageKey, ManifestEntry> = {
   hero: {
-    image: pairTable,
-    localPath: '/images/pair-table.jpg',
-    sourcePage: 'https://unsplash.com/photos/man-and-woman-sitting-at-the-table-wR56AUlEsE4',
-    photographer: 'Andreea Avramescu',
-    photographerProfile: 'https://unsplash.com/@minakko',
+    image: athensLycabettus,
+    localPath: '/images/athens-lycabettus.jpg',
+    sourcePage: 'https://unsplash.com/photos/athens-city-skyline-with-lycabettus-hill-C-wS_EvqLlk',
+    photographer: 'Anastase Maragos',
+    photographerProfile: 'https://unsplash.com/@visualsbyroyalz',
     licence: UNSPLASH_LICENCE,
-    placement: 'Home hero',
+    location: 'Athens, Greece',
+    placement: 'Home hero; Opportunities hero',
   },
-  dedicated: {
-    image: backofficeDesk,
-    localPath: '/images/backoffice-desk.jpg',
-    sourcePage: 'https://unsplash.com/photos/man-sitting-in-front-of-table-Kz8nHVg_tGI',
-    photographer: 'Arlington Research',
-    photographerProfile: 'https://unsplash.com/@arlington_research',
+  neighbourhood: {
+    image: athensCobblestoneStreet,
+    localPath: '/images/athens-cobblestone-street.jpg',
+    sourcePage: 'https://unsplash.com/photos/a-narrow-cobblestone-street-lined-with-potted-plants-sukW98lrXy4',
+    photographer: 'Matt Cramblett',
+    photographerProfile: 'https://unsplash.com/@mcramblett',
     licence: UNSPLASH_LICENCE,
-    placement: 'Home — "Dedicated to you, supported by us"',
+    location: 'Athens, Greece',
+    placement: 'Home — Life in Greece (neighbourhoods)',
   },
-  customerCare: {
-    image: agentHeadset,
-    localPath: '/images/agent-headset.jpg',
-    sourcePage: 'https://unsplash.com/photos/a-smiling-woman-wearing-a-headset-at-a-computer-wnpf3Q5pkXA',
-    photographer: 'BaljkanN 4',
-    photographerProfile: 'https://unsplash.com/@baljkann4',
+  coast: {
+    image: pargaBay,
+    localPath: '/images/parga-bay.jpg',
+    sourcePage: 'https://unsplash.com/photos/boats-anchored-in-a-clear-turquoise-bay-with-rocky-cliffs-ua0dNg4v-F0',
+    photographer: 'Renaldo Kodra',
+    photographerProfile: 'https://unsplash.com/@renaldo97',
     licence: UNSPLASH_LICENCE,
-    placement: 'Service — Dedicated customer care; Careers',
+    location: 'Parga, Greece',
+    placement: 'Home — Life in Greece (coast)',
   },
-  specialist: {
+  roadTrip: {
+    image: paleochoraCoastRoad,
+    localPath: '/images/paleochora-coast-road.jpg',
+    sourcePage: 'https://unsplash.com/photos/coastal-road-with-greek-flag-S0d3bzeWoq4',
+    photographer: 'Island Hopper Crete',
+    photographerProfile: 'https://unsplash.com/@islandhoppercrete',
+    licence: UNSPLASH_LICENCE,
+    location: 'Paleochora, Crete, Greece',
+    placement: 'Home — Life in Greece (road trips); How it works hero',
+  },
+  market: {
+    image: athensMarketOlives,
+    localPath: '/images/athens-market-olives.jpg',
+    sourcePage: 'https://unsplash.com/photos/a-display-of-olives-for-sale-in-a-grocery-store-nKCcRdD0Buw',
+    photographer: 'John Cameron',
+    photographerProfile: 'https://unsplash.com/@john_cameron',
+    licence: UNSPLASH_LICENCE,
+    location: 'Athens Central Market, Athens, Greece',
+    placement: 'Home — Life in Greece (food and markets)',
+  },
+  remoteWork: {
     image: laptopWork,
     localPath: '/images/laptop-work.jpg',
     sourcePage:
@@ -80,34 +106,20 @@ export const imageManifest: Record<ImageKey, ManifestEntry> = {
     photographer: 'airfocus',
     photographerProfile: 'https://unsplash.com/@airfocus',
     licence: UNSPLASH_LICENCE,
-    placement: 'Service — Specialist support teams',
+    // Not photographed in Greece; caption and alt text do not claim a location.
+    // TODO: replace with a verified Greece-located remote-work photo if one is found.
+    location: null,
+    placement: 'Home — Life in Greece (working remotely); Contact',
   },
-  backOffice: {
-    image: opsComputers,
-    localPath: '/images/ops-computers.jpg',
-    sourcePage: 'https://unsplash.com/photos/unknown-persons-using-computer-indoors-nFLmPAf9dVc',
-    photographer: 'Arlington Research',
-    photographerProfile: 'https://unsplash.com/@arlington_research',
+  island: {
+    image: donousaHarbour,
+    localPath: '/images/donousa-harbour.jpg',
+    sourcePage: 'https://unsplash.com/photos/greek-island-harbor-with-white-buildings-and-blue-water-Ha8i84k3QZI',
+    photographer: 'DD GR',
+    photographerProfile: 'https://unsplash.com/@anandass',
     licence: UNSPLASH_LICENCE,
-    placement: 'Service — Customer operations & back office',
-  },
-  howItWorks: {
-    image: conferenceThree,
-    localPath: '/images/conference-three.jpg',
-    sourcePage: 'https://unsplash.com/photos/three-people-are-meeting-in-a-conference-room-bTkjP6aBmL0',
-    photographer: 'TECNIC Bioprocess Solutions',
-    photographerProfile: 'https://unsplash.com/@tecnic',
-    licence: UNSPLASH_LICENCE,
-    placement: 'How it works; Services overview',
-  },
-  markets: {
-    image: headsetLaptop,
-    localPath: '/images/headset-laptop.jpg',
-    sourcePage: 'https://unsplash.com/photos/black-and-brown-headset-near-laptop-computer-BeVGrXEktIk',
-    photographer: 'Petr Macháček',
-    photographerProfile: 'https://unsplash.com/@machec',
-    licence: UNSPLASH_LICENCE,
-    placement: 'Markets & languages; Contact',
+    location: 'Donousa, Cyclades, Greece',
+    placement: 'Home — Why Greece',
   },
   athensView: {
     image: athensView,
@@ -116,7 +128,8 @@ export const imageManifest: Record<ImageKey, ManifestEntry> = {
     photographer: 'Rafael Hoyos Weht',
     photographerProfile: 'https://unsplash.com/@rhweht',
     licence: UNSPLASH_LICENCE,
-    placement: 'Home — Greece-based delivery model',
+    location: 'Athens, Greece',
+    placement: 'Languages and countries hero',
   },
   athensAcropolis: {
     image: athensAcropolis,
@@ -125,7 +138,8 @@ export const imageManifest: Record<ImageKey, ManifestEntry> = {
     photographer: 'Constantinos Kollias',
     photographerProfile: 'https://unsplash.com/@ckollias',
     licence: UNSPLASH_LICENCE,
-    placement: 'About — hero',
+    location: 'Athens, Greece',
+    placement: 'About — hero; Home — Life in Greece (city life)',
   },
   athensStreet: {
     image: athensStreet,
@@ -134,6 +148,7 @@ export const imageManifest: Record<ImageKey, ManifestEntry> = {
     photographer: 'Despina Galani',
     photographerProfile: 'https://unsplash.com/@despinagalani',
     licence: UNSPLASH_LICENCE,
-    placement: 'About — Greece section; Careers',
+    location: 'Athens, Greece',
+    placement: 'About — Greece section; Careers hero',
   },
 }

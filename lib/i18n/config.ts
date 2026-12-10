@@ -7,7 +7,9 @@ export type Locale = (typeof supportedLocales)[number]
  * Add a locale here only once its dictionary in ./dictionaries exists and has been reviewed,
  * so English copy is never published under a translated URL.
  */
-export const locales: readonly Locale[] = ['en', 'nl']
+// Dutch ('nl') is withheld: its dictionary describes the previous B2B concept. Re-add it only
+// after retranslating from the current English content (see README).
+export const locales: readonly Locale[] = ['en']
 
 export const defaultLocale: Locale = 'en'
 

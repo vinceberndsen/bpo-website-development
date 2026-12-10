@@ -29,16 +29,11 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      {
-        source: '/:locale/services/dedicated-customer-care',
-        destination: '/:locale/services/customer-care-back-office',
-        permanent: true,
-      },
-      {
-        source: '/:locale/services/customer-operations',
-        destination: '/:locale/services/customer-care-back-office',
-        permanent: true,
-      },
+      // Dutch is not served while its content describes the previous concept (see README).
+      { source: '/nl', destination: '/en', permanent: false },
+      { source: '/nl/:path*', destination: '/en/:path*', permanent: false },
+      // Former B2B service detail pages were merged into the Opportunities page.
+      { source: '/:locale/services/:slug', destination: '/:locale/services', permanent: true },
     ]
   },
   async headers() {

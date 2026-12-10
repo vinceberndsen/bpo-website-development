@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { company, currentEntity } from '@/lib/config/company'
 import type { Locale } from '@/lib/i18n/config'
 import type { Dictionary } from '@/lib/i18n/get-dictionary'
-import { localePath, paths, serviceSlugs } from '@/lib/routes'
+import { localePath, paths } from '@/lib/routes'
 import { LanguageSwitcher } from './language-switcher'
 import { Logo } from './logo'
 
@@ -51,9 +51,9 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
             heading={dict.footer.servicesHeading}
             links={[
               { href: p(paths.services), label: dict.common.allServices },
-              ...serviceSlugs.map((slug) => ({
-                href: p(paths.service(slug)),
-                label: dict.services.items[slug].name,
+              ...dict.services.families.items.map((item) => ({
+                href: `${p(paths.services)}#${item.id}`,
+                label: item.title,
               })),
             ]}
           />

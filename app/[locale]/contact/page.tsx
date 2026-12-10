@@ -6,6 +6,7 @@ import { getDictionary } from '@/lib/i18n/get-dictionary'
 import { localePath, paths } from '@/lib/routes'
 import { buildMetadata } from '@/lib/seo'
 import { EnquiryForm } from '@/components/forms/enquiry-form'
+import { ButtonLink } from '@/components/ui-kit/button-link'
 import { Eyebrow } from '@/components/ui-kit/section'
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/contact'>) {
@@ -29,6 +30,13 @@ export default async function Page({ params }: PageProps<'/[locale]/contact'>) {
           <h1 className="font-serif text-4xl font-medium leading-tight tracking-tight text-balance sm:text-5xl">{t.hero.title}</h1>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{t.hero.intro}</p>
         </div>
+        <section aria-labelledby="candidates-title" className="rounded-lg border bg-card p-6 sm:p-8">
+          <h2 id="candidates-title" className="font-serif text-2xl font-medium">{t.candidates.title}</h2>
+          <p className="mt-3 leading-relaxed text-muted-foreground">{t.candidates.body}</p>
+          <ButtonLink href={localePath(locale, paths.careers)} withArrow className="mt-5">
+            {t.candidates.cta}
+          </ButtonLink>
+        </section>
         <aside className="rounded-lg bg-primary p-6 text-primary-foreground sm:p-8">
           <h2 className="font-serif text-xl font-medium">{t.aside.title}</h2>
           <ol className="mt-5 flex flex-col gap-4">
@@ -52,7 +60,10 @@ export default async function Page({ params }: PageProps<'/[locale]/contact'>) {
         )}
       </div>
       <div className="rounded-lg border bg-card p-6 shadow-sm sm:p-8 lg:col-span-7">
-        <h2 className="sr-only">{dict.forms.enquiry.title}</h2>
+        <div className="mb-6 flex flex-col gap-2 border-b pb-6">
+          <h2 className="font-serif text-2xl font-medium">{t.employers.title}</h2>
+          <p className="leading-relaxed text-muted-foreground">{t.employers.intro}</p>
+        </div>
         <EnquiryForm
           dict={dict.forms}
           locale={locale}

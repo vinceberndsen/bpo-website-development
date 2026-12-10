@@ -6,9 +6,9 @@ import {
   isLikelySpam,
   languageOptionKeys,
   list,
-  serviceOptionKeys,
-  teamSizeKeys,
+  locationPreferenceKeys,
   text,
+  vacancyTypeKeys,
   type ErrorKey,
   type FormState,
 } from '@/lib/forms/schema'
@@ -18,18 +18,16 @@ function finish(errors: Record<string, ErrorKey>, values: FormState['values']): 
   return Object.keys(errors).length ? { status: 'invalid', errors, values } : null
 }
 
+/** Employer enquiry about real vacancies. Relavique does not offer managed-team services. */
 export async function submitEnquiry(_prev: FormState, formData: FormData): Promise<FormState> {
   const values = {
     name: text(formData, 'name'),
     email: text(formData, 'email'),
     company: text(formData, 'company'),
-    website: text(formData, 'website'),
+    vacancyTypes: list(formData, 'vacancyTypes', vacancyTypeKeys),
     languages: list(formData, 'languages', languageOptionKeys),
     otherLanguage: text(formData, 'otherLanguage'),
-    teamSize: text(formData, 'teamSize'),
-    services: list(formData, 'services', serviceOptionKeys),
-    coverage: text(formData, 'coverage'),
-    startDate: text(formData, 'startDate'),
+    locations: text(formData, 'locations'),
     message: text(formData, 'message'),
   }
   const privacy = formData.get('privacy') === 'on'
@@ -44,13 +42,10 @@ export async function submitEnquiry(_prev: FormState, formData: FormData): Promi
   set('name', check(values.name, { required: true, max: 120 }))
   set('email', check(values.email, { required: true, max: 200, kind: 'email' }))
   set('company', check(values.company, { required: true, max: 160 }))
-  set('website', check(values.website, { max: 300, kind: 'url' }))
+  if (!values.vacancyTypes.length) errors.vacancyTypes = 'selectOne'
   if (!values.languages.length) errors.languages = 'selectOne'
   set('otherLanguage', check(values.otherLanguage, { required: values.languages.includes('other'), max: 200 }))
-  if (!(teamSizeKeys as readonly string[]).includes(values.teamSize)) errors.teamSize = 'required'
-  if (!values.services.length) errors.services = 'selectOne'
-  set('coverage', check(values.coverage, { max: 200 }))
-  set('startDate', check(values.startDate, { max: 100 }))
+  set('locations', check(values.locations, { required: true, max: 200 }))
   set('message', check(values.message, { required: true, max: 4000 }))
   if (!privacy) errors.privacy = 'privacy'
 
@@ -62,13 +57,20 @@ export async function submitEnquiry(_prev: FormState, formData: FormData): Promi
   return { status: result, errors: {}, values: result === 'sent' ? {} : values }
 }
 
+/**
+ * Candidate registration of interest. Deliberately collects no files, CVs, ID or passport
+ * numbers, dates of birth or special-category data.
+ */
 export async function submitInterest(_prev: FormState, formData: FormData): Promise<FormState> {
   const values = {
     fullName: text(formData, 'fullName'),
     email: text(formData, 'email'),
     country: text(formData, 'country'),
+    citizenship: text(formData, 'citizenship'),
     languages: text(formData, 'languages'),
     experience: text(formData, 'experience'),
+    location: text(formData, 'location'),
+    earliestStart: text(formData, 'earliestStart'),
     profileUrl: text(formData, 'profileUrl'),
     message: text(formData, 'message'),
   }
@@ -83,8 +85,11 @@ export async function submitInterest(_prev: FormState, formData: FormData): Prom
   set('fullName', check(values.fullName, { required: true, max: 120 }))
   set('email', check(values.email, { required: true, max: 200, kind: 'email' }))
   set('country', check(values.country, { required: true, max: 100 }))
+  set('citizenship', check(values.citizenship, { max: 100 }))
   set('languages', check(values.languages, { required: true, max: 500 }))
   set('experience', check(values.experience, { required: true, max: 2000 }))
+  if (!(locationPreferenceKeys as readonly string[]).includes(values.location)) errors.location = 'required'
+  set('earliestStart', check(values.earliestStart, { max: 100 }))
   set('profileUrl', check(values.profileUrl, { max: 300, kind: 'url' }))
   set('message', check(values.message, { max: 2000 }))
   if (!privacy) errors.privacy = 'privacy'

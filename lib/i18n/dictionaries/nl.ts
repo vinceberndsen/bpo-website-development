@@ -3,11 +3,10 @@
  * Brand messaging (descriptor, taglines, hero, CTAs) comes from lib/config/company.ts.
  */
 import { brandMessaging, company } from '@/lib/config/company'
-import type { Dictionary } from './en'
 
 const brand = brandMessaging.nl
 
-export const nl: Dictionary = {
+export const nl = {
   brand,
 
   closingCta: {
@@ -1055,3 +1054,4 @@ export const nl: Dictionary = {
     body: 'De pagina die u zoekt bestaat niet of is verplaatst.',
   },
 }
+export type LegacyDictionary = typeof nl

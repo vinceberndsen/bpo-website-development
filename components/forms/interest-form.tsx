@@ -2,10 +2,18 @@
 
 import { useActionState } from 'react'
 import { submitInterest } from '@/app/actions/forms'
-import { initialFormState } from '@/lib/forms/schema'
+import { initialFormState, locationPreferenceKeys } from '@/lib/forms/schema'
 import { buttonStyles } from '@/components/ui-kit/button-link'
 import { cn } from '@/lib/utils'
-import { AntiSpamFields, FormStatusMessage, NotConfiguredNotice, PrivacyCheckbox, TextField, type FormDict } from './fields'
+import {
+  AntiSpamFields,
+  ChoiceGroup,
+  FormStatusMessage,
+  NotConfiguredNotice,
+  PrivacyCheckbox,
+  TextField,
+  type FormDict,
+} from './fields'
 
 export function InterestForm({
   dict,
@@ -31,13 +39,26 @@ export function InterestForm({
         <TextField name="fullName" label={f.fullName} required autoComplete="name" {...common} />
         <TextField name="email" label={f.email} type="email" required autoComplete="email" {...common} />
         <TextField name="country" label={f.country} required autoComplete="country-name" {...common} />
-        <TextField name="profileUrl" label={f.profileUrl} type="url" autoComplete="url" {...common} />
+        <TextField name="citizenship" label={f.citizenship} hint={f.citizenshipHint} {...common} />
       </div>
       <TextField name="languages" label={f.languages} hint={f.languagesHint} required multiline {...common} />
       <TextField name="experience" label={f.experience} hint={f.experienceHint} required multiline {...common} />
+      <ChoiceGroup
+        name="location"
+        legend={f.location}
+        type="radio"
+        required
+        options={locationPreferenceKeys.map((k) => ({ value: k, label: dict.candidate.locationOptions[k] }))}
+        {...common}
+      />
+      <div className="grid gap-6 sm:grid-cols-2">
+        <TextField name="earliestStart" label={f.earliestStart} hint={f.earliestStartHint} {...common} />
+        <TextField name="profileUrl" label={f.profileUrl} type="url" autoComplete="url" {...common} />
+      </div>
       <TextField name="message" label={f.message} multiline {...common} />
 
-      <div className="border-t pt-6">
+      <div className="flex flex-col gap-3 border-t pt-6">
+        <p className="text-sm leading-relaxed text-muted-foreground">{f.dataNote}</p>
         <PrivacyCheckbox href={privacyHref} linkText={dict.common.recruitmentPrivacyLinkText} {...common} />
       </div>
 

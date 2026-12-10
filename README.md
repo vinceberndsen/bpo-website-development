@@ -1,6 +1,8 @@
 # Relavique website
 
-Marketing website for **Relavique**, a specialist and second-line customer support brand.
+Website for **Relavique — Careers in Greece for multilingual professionals**. Relavique helps Dutch-, German-, Norwegian- and English-speaking professionals find existing job openings at employers in Athens and across Greece, and points them to practical help for moving. It does not run its own contact centre or offer managed support teams.
+
+> **Dutch content describes the previous B2B concept and is outdated. Do not re-enable until retranslated from the new English content.**
 
 Built with Next.js 16 (App Router), React 19, Tailwind CSS v4 and TypeScript. Deployed on Vercel.
 
@@ -50,13 +52,17 @@ pnpm build   # production build (also runs the type check)
 - All copy lives in `lib/i18n/dictionaries/en.ts` (British English). Components contain no hard-coded copy.
 - `supportedLocales` in `lib/i18n/config.ts` lists the languages the code can handle (`en`, `nl`, `nb`, `sv`, `da`, `fi`). `locales` lists the **published** ones — currently only `en`.
 - Only published locales get routes, appear in the language selector (hidden while there is just one), the sitemap and hreflang. A request for an unpublished prefix such as `/nl/about` redirects to `/en/about`.
-- `nl.ts` and the non-English entries in `brandMessaging` are **outdated drafts** from before the specialist / second-line repositioning. They are not registered or served, and must be re-translated from `en.ts` before use.
-- Website languages are separate from service-delivery languages (Dutch; German for Germany, Switzerland and Austria; Norwegian; English; others on request).
-- To publish a language: bring `lib/i18n/dictionaries/<locale>.ts` to the same shape as `en.ts` (TypeScript flags missing keys), update its `brandMessaging` entry, have it reviewed, register it in `get-dictionary.ts`, then add the locale to `locales`.
+- `nl.ts` and the non-English entries in `brandMessaging` are **outdated drafts** describing the previous B2B concept. They are kept untouched but not served. `nl.ts` is typed against a separate `LegacyDictionary` type so English changes never break the build.
+- Candidate languages (Dutch; German for Germany, Switzerland and Austria — Swiss German dialect not assumed; Norwegian; English; others on request) are separate from website languages.
+- Translation plan: (1) sign off English copy, (2) retranslate `nl.ts` from `en.ts` and switch it back to the `Dictionary` type, (3) native review, (4) add `nl` to `locales` in `lib/i18n/config.ts` (one-line change) and remove the `/nl` redirect behaviour by virtue of the locale being published. Then nb, de as needed.
+
+## Photography
+
+All photos are free Unsplash images (Unsplash Licence), verified via the Unsplash API, stored in `public/images` and listed with source page, photographer, licence and placement in `lib/images.ts`. They are illustrative stock imagery; people shown are not candidates, staff or clients.
 
 ## Forms
 
-The business enquiry (Contact) and candidate registration (Careers) forms are validated on the server. Submissions are **not stored** by the website; they are sent on and not logged.
+The employer enquiry (Contact) and candidate registration (Careers) forms are validated on the server. Submissions are **not stored** by the website; they are sent on and not logged.
 
 Delivery order:
 1. **Resend email** if `RESEND_API_KEY` is set → sent to `FORM_RECIPIENT_EMAIL` (default in `company.ts`), with the submitter as reply-to.
@@ -86,7 +92,11 @@ Canonical URLs, hreflang, sitemap entries and `robots.txt` allow-rules are produ
 ## Launch checklist
 
 - [x] `NEXT_PUBLIC_SITE_URL=https://www.relavique.com` set for Production.
-- [ ] Merge the latest `v0/relavique-positioning` changes into `main` so Production redeploys.
+- [ ] Review and merge `relavique-career-concept` (career concept) into `main`.
+- [ ] Legal: confirm with an adviser whether Greek placement activity requires authorisation (e.g. private employment agency registration) and do not start placements until any requirement is met.
+- [ ] Legal: confirm candidate fee policy before mentioning it anywhere (currently the site only says fees, if any, are confirmed before any engagement).
+- [ ] Legal: confirm candidate-data retention period and update the recruitment privacy notice.
+- [ ] Confirm whether employers will be invoiced and by which entity (Belgian entity now, Greek IKE later).
 - [ ] Confirm `robots.txt` allows crawling and `sitemap.xml` lists only the English pages.
 - [x] Proton mailboxes active: `hello@` (general + business enquiries), `careers@` (candidate registrations), `privacy@` (privacy requests), `vincent@` (personal, not published on the site).
 - [ ] Decide the form recipient (currently the default in `company.ts`) and send one test enquiry and one test candidate registration on production.

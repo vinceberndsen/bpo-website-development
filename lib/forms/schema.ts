@@ -19,8 +19,17 @@ export const languageOptionKeys = [
   'english',
   'other',
 ] as const
-export const teamSizeKeys = ['3-5', '6-10', '11+', 'unsure'] as const
-export const serviceOptionKeys = ['specialist', 'dealer', 'b2b', 'care', 'backOffice', 'unsure'] as const
+/** Job families an employer can indicate in the employer enquiry form. */
+export const vacancyTypeKeys = [
+  'customerService',
+  'technicalSupport',
+  'backOffice',
+  'salesSupport',
+  'customerSuccess',
+  'other',
+] as const
+/** Candidate's preferred place of work. */
+export const locationPreferenceKeys = ['athens', 'remoteGreece', 'open'] as const
 
 /** Honeypot field name and the minimum time (ms) a human needs to fill in a form. */
 export const HONEYPOT_FIELD = 'website_confirm'

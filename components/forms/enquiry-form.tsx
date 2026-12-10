@@ -2,7 +2,7 @@
 
 import { useActionState } from 'react'
 import { submitEnquiry } from '@/app/actions/forms'
-import { initialFormState, languageOptionKeys, serviceOptionKeys, teamSizeKeys } from '@/lib/forms/schema'
+import { initialFormState, languageOptionKeys, vacancyTypeKeys } from '@/lib/forms/schema'
 import { buttonStyles } from '@/components/ui-kit/button-link'
 import { cn } from '@/lib/utils'
 import {
@@ -15,6 +15,7 @@ import {
   type FormDict,
 } from './fields'
 
+/** Employer enquiry form for discussing real vacancies. */
 export function EnquiryForm({
   dict,
   locale,
@@ -38,10 +39,17 @@ export function EnquiryForm({
       <div className="grid gap-6 sm:grid-cols-2">
         <TextField name="name" label={f.name} required autoComplete="name" {...common} />
         <TextField name="email" label={f.workEmail} type="email" required autoComplete="email" {...common} />
-        <TextField name="company" label={f.company} required autoComplete="organization" {...common} />
-        <TextField name="website" label={f.website} type="url" autoComplete="url" {...common} />
+        <TextField name="company" label={f.company} required autoComplete="organization" className="sm:col-span-2" {...common} />
       </div>
 
+      <ChoiceGroup
+        name="vacancyTypes"
+        legend={f.vacancyTypes}
+        type="checkbox"
+        required
+        options={vacancyTypeKeys.map((k) => ({ value: k, label: dict.enquiry.vacancyTypeOptions[k] }))}
+        {...common}
+      />
       <ChoiceGroup
         name="languages"
         legend={f.languages}
@@ -52,27 +60,7 @@ export function EnquiryForm({
         {...common}
       />
       <TextField name="otherLanguage" label={f.otherLanguage} hint={f.otherLanguageHint} {...common} />
-      <ChoiceGroup
-        name="teamSize"
-        legend={f.teamSize}
-        type="radio"
-        required
-        options={teamSizeKeys.map((k) => ({ value: k, label: dict.enquiry.teamSizeOptions[k] }))}
-        {...common}
-      />
-      <ChoiceGroup
-        name="services"
-        legend={f.services}
-        type="checkbox"
-        required
-        options={serviceOptionKeys.map((k) => ({ value: k, label: dict.enquiry.serviceOptions[k] }))}
-        {...common}
-      />
-
-      <div className="grid gap-6 sm:grid-cols-2">
-        <TextField name="coverage" label={f.coverage} hint={f.coverageHint} {...common} />
-        <TextField name="startDate" label={f.startDate} hint={f.startDateHint} {...common} />
-      </div>
+      <TextField name="locations" label={f.locations} hint={f.locationsHint} required {...common} />
       <TextField name="message" label={f.message} hint={f.messageHint} required multiline {...common} />
 
       <div className="flex flex-col gap-4 border-t pt-6">

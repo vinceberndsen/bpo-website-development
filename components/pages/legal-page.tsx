@@ -31,6 +31,9 @@ function CompanyDetails({ dict }: { dict: Dictionary }) {
       <section>
         <h2 className="font-serif text-2xl font-medium">{l.companyStatus.title}</h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">{l.companyStatus.body}</p>
+        {'placementNote' in l.companyStatus && l.companyStatus.placementNote && (
+          <p className="mt-3 leading-relaxed text-muted-foreground">{l.companyStatus.placementNote}</p>
+        )}
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{l.companyStatus.brandNote}</p>
       </section>
       <section>

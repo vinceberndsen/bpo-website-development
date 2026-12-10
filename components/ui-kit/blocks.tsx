@@ -60,12 +60,14 @@ export function FeatureGrid({
 export function ProcessSteps({
   steps,
   stepLabel,
+  columns = 5,
 }: {
   steps: { title: string; body: string }[]
   stepLabel: string
+  columns?: 3 | 5
 }) {
   return (
-    <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-5 lg:gap-4">
+    <ol className={cn('grid gap-6 md:grid-cols-2', columns === 3 ? 'gap-y-10 lg:grid-cols-3 lg:gap-x-8' : 'lg:grid-cols-5 lg:gap-4')}>
       {steps.map((step, i) => (
         <li key={step.title} className="relative flex flex-col gap-3 border-t-2 border-primary/15 pt-5">
           <span
