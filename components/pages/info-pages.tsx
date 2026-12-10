@@ -4,7 +4,6 @@ import { localePath, paths } from '@/lib/routes'
 import { CheckList, FeatureGrid, ProcessSteps } from '@/components/ui-kit/blocks'
 import { ButtonLink, TextLink } from '@/components/ui-kit/button-link'
 import { CtaBand } from '@/components/ui-kit/cta-band'
-import { ExperienceList } from '@/components/ui-kit/experience-list'
 import { PageHero } from '@/components/ui-kit/page-hero'
 import { Photo } from '@/components/ui-kit/photo'
 import { Section, SectionHeader } from '@/components/ui-kit/section'
@@ -123,19 +122,25 @@ export function AboutPage({ locale, dict }: PageProps) {
         </div>
       </Section>
 
-      <Section labelledBy="founder-title">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="flex flex-col gap-4 lg:col-span-5">
-            <h2 id="founder-title" className="font-serif text-3xl font-medium leading-tight">
-              {t.founder.title}
-            </h2>
-            <p className="leading-relaxed text-muted-foreground">{t.founder.body}</p>
-          </div>
-          <ExperienceList dict={dict} className="lg:col-span-7" />
+      <Section labelledBy="about-apart-title">
+        <div className="flex max-w-3xl flex-col gap-4">
+          <h2 id="about-apart-title" className="font-serif text-3xl font-medium leading-tight">
+            {t.apart.title}
+          </h2>
+          <p className="text-lg leading-relaxed text-muted-foreground">{t.apart.body}</p>
         </div>
       </Section>
 
-      <Section tone="muted" labelledBy="status-title">
+      <Section tone="muted" labelledBy="founder-title">
+        <div className="flex max-w-3xl flex-col gap-4">
+          <h2 id="founder-title" className="font-serif text-3xl font-medium leading-tight">
+            {t.founder.title}
+          </h2>
+          <p className="leading-relaxed text-muted-foreground">{t.founder.body}</p>
+        </div>
+      </Section>
+
+      <Section labelledBy="status-title">
         <div className="max-w-3xl">
           <h2 id="status-title" className="font-serif text-2xl font-medium">
             {t.status.title}
@@ -171,6 +176,14 @@ export function CareersIntro({ dict }: { dict: Dictionary }) {
             <h2 className="font-serif text-2xl font-medium sm:text-3xl">{t.requirements.title}</h2>
             <CheckList items={t.requirements.items} icon="dash" />
           </div>
+        </div>
+      </Section>
+      <Section labelledBy="careers-apart-title">
+        <div className="flex max-w-3xl flex-col gap-4">
+          <h2 id="careers-apart-title" className="font-serif text-2xl font-medium sm:text-3xl">
+            {t.apart.title}
+          </h2>
+          <p className="leading-relaxed text-muted-foreground">{t.apart.body}</p>
         </div>
       </Section>
     </>

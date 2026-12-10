@@ -45,7 +45,7 @@ export function HomePage({ locale, dict }: { locale: Locale; dict: Dictionary })
         <div className="border-t bg-card">
           <div className="container-page">
             <h2 className="sr-only">{t.strip.label}</h2>
-            <ul className="grid gap-px bg-border sm:grid-cols-3">
+            <ul className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
               {t.strip.items.map((item) => (
                 <li key={item} className="flex items-center gap-3 bg-card py-5 pr-4 text-sm font-medium sm:text-base">
                   <span aria-hidden="true" className="h-5 w-0.5 shrink-0 bg-accent" />
@@ -85,6 +85,14 @@ export function HomePage({ locale, dict }: { locale: Locale; dict: Dictionary })
           <SectionHeader id="process-title" eyebrow={t.process.eyebrow} title={t.process.title} intro={t.process.intro} />
           <ProcessSteps steps={t.process.steps} stepLabel={dict.common.stepLabel} columns={3} />
           <p className="max-w-3xl border-l-2 border-accent pl-4 text-sm leading-relaxed text-muted-foreground">{t.process.note}</p>
+        </div>
+      </Section>
+
+      <Section tone="muted" labelledBy="apart-title">
+        <div className="flex flex-col gap-10">
+          <SectionHeader id="apart-title" eyebrow={t.apart.eyebrow} title={t.apart.title} intro={t.apart.intro} />
+          <FeatureGrid items={t.apart.items} columns={4} />
+          <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">{t.apart.note}</p>
         </div>
       </Section>
 

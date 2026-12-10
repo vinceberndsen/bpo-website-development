@@ -5,15 +5,20 @@
  *
  * Content rules for the candidate concept: no specific vacancies, employers, salaries, licences,
  * placement numbers or testimonials unless the founder supplies verified details.
- * Founder-confirmed: no candidate fees; employers are invoiced; many roles include a small
- * relocation package (flights + first month in a hotel); candidate data kept max 24 months.
+ * Founder-confirmed: candidates are never charged; employers are invoiced (entity not named
+ * publicly); relocation support for many roles, typically flights + first month in a hotel,
+ * terms per vacancy; candidate data kept max 24 months; optional post-placement follow-up.
  */
 import { brandMessaging, company } from '@/lib/config/company'
 
 const brand = brandMessaging.en
 
-const vacancyNote =
-  'Opportunities depend on current employer vacancies. Salary, contract and working model are set by the hiring employer and shared per vacancy. Many roles include a small relocation package covering flights and a first month in a hotel.'
+const relocationNote =
+  'For many roles, relocation support is available, typically covering flights and the first month in a hotel. Terms vary by employer and vacancy and are confirmed before you commit.'
+
+const vacancyNote = `Opportunities depend on current employer vacancies. Salary, contract and working model are set by the hiring employer and shared per vacancy. ${relocationNote}`
+
+const noFeeNote = 'Relavique never charges candidates. Our services are paid for by the employers we work with.'
 
 export const en = {
   brand,
@@ -137,7 +142,7 @@ export const en = {
       eyebrow: brand.descriptor,
       title: brand.heroHeadline,
       intro: brand.heroCopy,
-      shortLine: vacancyNote,
+      shortLine: `${noFeeNote} ${vacancyNote}`,
     },
     strip: {
       label: 'What Relavique offers',
@@ -145,6 +150,7 @@ export const en = {
         'Existing vacancies in Athens and Greece',
         'Dutch, German, Norwegian and English',
         'Practical guidance on moving and settling',
+        'Never a fee for candidates',
       ],
     },
     why: {
@@ -209,6 +215,31 @@ export const en = {
       ],
       note: 'Timing depends on employers and their recruitment processes, not on Relavique. Nothing is guaranteed: not a job, an interview, a visa or a start date.',
     },
+    apart: {
+      eyebrow: 'What sets Relavique apart',
+      title: 'Not a one-off placement',
+      intro:
+        'Most recruiters close the file when you sign. We stay in touch with you through your move, your first months and your career in Greece.',
+      items: [
+        {
+          title: 'Support after the placement',
+          body: 'We aim to keep in touch with every person we place, from arrival through settling in and your career.',
+        },
+        {
+          title: 'Practical help with life in Greece',
+          body: 'We point you to guidance on housing, registration, tax, banking and healthcare, and help you find the right local contacts.',
+        },
+        {
+          title: 'A career, not just a job',
+          body: 'We follow how things are going and help you consider your next step when you are ready.',
+        },
+        {
+          title: 'One point of contact',
+          body: 'You deal with a person who knows your story.',
+        },
+      ],
+      note: 'Follow-up after a placement happens only if you agree, and you can stop it at any time. We are not legal, tax or immigration advisers; for those questions we point you to official sources or qualified professionals.',
+    },
     life: {
       eyebrow: 'Life in Greece',
       title: 'What life outside work can look like',
@@ -255,11 +286,15 @@ export const en = {
         },
         {
           q: 'Does Relavique charge candidates a fee?',
-          a: 'No. Relavique does not charge candidates anything. Our work is paid for by the employers we work with.',
+          a: 'No. Relavique never charges candidates. Our services are paid for by the employers we work with.',
         },
         {
           q: 'Is relocation support available?',
-          a: 'For many roles, yes: a small relocation package that covers your flights and your first month in a hotel. It is not available for every vacancy, so we confirm what is included for each role before you apply. We can also point you to practical information about moving.',
+          a: 'For many roles, yes. Relocation support typically covers your flights and your first month in a hotel. It is not available for every vacancy, and terms vary by employer, so we confirm what is included for each role before you commit. We can also point you to practical information about moving.',
+        },
+        {
+          q: 'What happens after I get the job?',
+          a: 'If you would like us to, we stay in touch through your move and your first months, point you to practical guidance and local contacts, and are there to talk through your next career step when you are ready. This follow-up is optional: you choose whether you want it, and you can stop it at any time.',
         },
         {
           q: 'How long does it take?',
@@ -271,7 +306,7 @@ export const en = {
         },
         {
           q: 'Can employers contact Relavique?',
-          a: 'Yes. Employers with real vacancies for multilingual professionals in Greece can contact us through the employer form on our contact page. We work with employers directly and invoice them for our services; candidates never pay.',
+          a: 'Yes. Employers with real vacancies for multilingual professionals in Greece can contact us through the employer form on our contact page. We have relationships with employers and invoice them for our services; candidates never pay.',
         },
       ],
     },
@@ -369,7 +404,7 @@ export const en = {
       },
       {
         title: 'If you are hired, prepare your move',
-        body: 'We point you to practical help for housing, registration, tax, banking and healthcare. Many roles include a small relocation package covering flights and your first month in a hotel.',
+        body: `We point you to practical help for housing, registration, tax, banking and healthcare. ${relocationNote}`,
       },
       {
         title: 'Settle in and build your life',
@@ -445,9 +480,13 @@ export const en = {
         { title: 'Practical, not promotional', body: 'We describe life in Greece as it is, including the parts that take effort.' },
       ],
     },
+    apart: {
+      title: 'Not a one-off placement',
+      body: 'Most recruiters close the file when you sign. We aim to stay in touch through your move, your first months and your career in Greece — only if you want us to, and you can stop at any time.',
+    },
     founder: {
       title: 'Founder background',
-      body: 'Relavique was founded by a Customer Experience professional with years of experience in multilingual customer operations across Europe. That background shapes how we understand the roles candidates apply for.',
+      body: 'Relavique was founded by a Customer Experience professional with years of experience in multilingual customer operations across Europe. That prior professional background shapes how we understand the roles candidates apply for. It does not imply any relationship with, or endorsement by, former employers.',
     },
     status: {
       title: 'Company status',
@@ -472,9 +511,14 @@ export const en = {
         'You apply and interview directly with the employer.',
       ],
     },
+    apart: {
+      title: 'Not a one-off placement',
+      body: 'If you are hired and would like it, we stay in touch through your move, your first months and your career in Greece. You can choose this in the form below and stop it at any time.',
+    },
     requirements: {
       title: 'Good to know',
       items: [
+        noFeeNote,
         vacancyNote,
         'Right-to-work and residence requirements apply. EU and EEA citizens can generally work in Greece; others need the appropriate permits.',
         'Remote roles require living in Greece.',
@@ -589,8 +633,11 @@ export const en = {
         earliestStartHint: 'For example: “September” or “within three months”.',
         profileUrl: 'LinkedIn or profile URL',
         message: 'Message',
+        followUp:
+          'Optional: I would like Relavique to stay in touch with me after a placement, to support my move and career in Greece.',
+        followUpHint: 'You can change your mind and stop this at any time.',
         dataNote:
-          'Please do not include CVs, ID or passport numbers, your date of birth, or health or other sensitive information. Your details are shared with an employer only after you agree.',
+          'Please do not include CVs, ID or passport numbers, your date of birth, or health or other sensitive information. We keep your details for a maximum of 24 months and share them with an employer only after you agree.',
       },
       locationOptions: {
         athens: 'Athens',
@@ -629,7 +676,7 @@ export const en = {
           },
           {
             heading: 'Why we use it',
-            body: 'Candidate data is used to match people with existing employer vacancies and to contact them about relevant opportunities. It is shared with an employer only after the candidate agrees. Employer data is used to respond to enquiries about vacancies. If you opt in separately, we may send occasional updates.',
+            body: 'Candidate data is used to match people with existing employer vacancies and to contact them about relevant opportunities. It is shared with an employer only after the candidate agrees. If a candidate opts in, we also use their details to stay in touch after a placement. Employer data is used to respond to enquiries about vacancies. If you opt in separately, we may send occasional updates.',
           },
           { heading: 'Legal basis', body: 'The legal basis for each processing purpose will be documented here after legal review.' },
           {
@@ -660,12 +707,20 @@ export const en = {
           },
           {
             heading: 'What data we collect',
-            body: 'Your name, email, country of residence, optional citizenship (used only for general right-to-work guidance), languages and proficiency, experience, location preference, optional earliest start date, optional profile link and message. We do not collect CVs or files, ID or passport numbers, dates of birth or special-category data through this website.',
+            body: 'Your name, email, country of residence, optional citizenship (used only for general right-to-work guidance), languages and proficiency, experience, location preference, optional earliest start date, optional profile link, optional message, and whether you would like follow-up after a placement. We do not collect CVs or files, ID or passport numbers, dates of birth or special-category data through this website.',
+          },
+          {
+            heading: 'Optional follow-up after a placement',
+            body: `In the registration form you can choose whether you would like us to stay in touch after a placement, to support your move and career in Greece. This is optional and unticked by default. If you choose it, we use your contact details to check in with you and point you to practical guidance. You can stop this at any time by telling us or emailing ${company.legal.privacyContact}.`,
           },
           { heading: 'Legal basis', body: 'The legal basis for recruitment processing will be documented here after legal review.' },
           {
             heading: 'Retention',
             body: `We keep your details for a maximum of 24 months, so we can match you with vacancies that open later. You can ask us to delete them sooner at any time by emailing ${company.legal.privacyContact}.`,
+          },
+          {
+            heading: 'Pending adviser review',
+            body: 'Retention for people who stay in ongoing contact with us after a placement, and the legal basis for that processing, are still being reviewed by a qualified adviser. This section will be updated after that review.',
           },
           {
             heading: 'Your rights',

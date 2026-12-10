@@ -98,6 +98,11 @@ export async function submitInterest(_prev: FormState, formData: FormData): Prom
   if (invalid) return invalid
 
   const locale = text(formData, 'locale')
-  const result = await deliver('candidate', { ...values, locale: isLocale(locale) ? locale : 'en' })
+  const followUpAfterPlacement = formData.get('followUp') === 'on'
+  const result = await deliver('candidate', {
+    ...values,
+    followUpAfterPlacement,
+    locale: isLocale(locale) ? locale : 'en',
+  })
   return { status: result, errors: {}, values: result === 'sent' ? {} : values }
 }

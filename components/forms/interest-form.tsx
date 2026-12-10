@@ -60,6 +60,20 @@ export function InterestForm({
       <div className="flex flex-col gap-3 border-t pt-6">
         <p className="text-sm leading-relaxed text-muted-foreground">{f.dataNote}</p>
         <PrivacyCheckbox href={privacyHref} linkText={dict.common.recruitmentPrivacyLinkText} {...common} />
+        <label className="flex items-start gap-3 text-sm leading-relaxed">
+          <input
+            type="checkbox"
+            name="followUp"
+            aria-describedby="followUp-hint"
+            className="mt-1 size-4 shrink-0 accent-[var(--accent)]"
+          />
+          <span>
+            {f.followUp}
+            <span id="followUp-hint" className="mt-1 block text-muted-foreground">
+              {f.followUpHint}
+            </span>
+          </span>
+        </label>
       </div>
 
       <FormStatusMessage state={state} dict={dict} />

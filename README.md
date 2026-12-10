@@ -78,7 +78,9 @@ A production build fails if neither delivery method is configured, unless `ALLOW
 | `RESEND_API_KEY` | Yes (or webhook) | Provided by the Resend integration. |
 | `RESEND_EMAIL_DOMAIN` | Recommended | Verified sending domain (provided by integration). Sender becomes `noreply@<domain>`. |
 | `RESEND_FROM_EMAIL` | Optional | Overrides the full sender address. |
-| `FORM_RECIPIENT_EMAIL` | Optional | Overrides the recipient in `company.ts`. |
+| `CANDIDATE_FORM_RECIPIENT_EMAIL` | Recommended | Recipient for candidate registrations. Set to `careers@relavique.com`. |
+| `EMPLOYER_FORM_RECIPIENT_EMAIL` | Recommended | Recipient for employer enquiries. Set to `hello@relavique.com`. |
+| `FORM_RECIPIENT_EMAIL` | Optional | Shared fallback for both forms if the per-form variables are unset (useful for testing). |
 | `FORM_WEBHOOK_URL`, `FORM_WEBHOOK_SECRET` | Optional | Alternative delivery. |
 | `NEXT_PUBLIC_SITE_URL` | **Yes for launch** | e.g. `https://www.relavique.com`. Without it the site is not indexed. |
 | `ALLOW_UNCONFIGURED_FORMS` | Optional | `true` to deliberately deploy without form delivery. |

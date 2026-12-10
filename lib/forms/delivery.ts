@@ -22,8 +22,14 @@ export async function deliver(kind: FormKind, payload: Record<string, unknown>):
 }
 
 const subjects: Record<FormKind, string> = {
-  enquiry: 'New business enquiry',
+  enquiry: 'New employer enquiry',
   candidate: 'New candidate registration',
+}
+
+/** Per-form env var, then the shared FORM_RECIPIENT_EMAIL override, then the company.ts default. */
+function recipientFor(kind: FormKind): string {
+  const perForm = kind === 'candidate' ? process.env.CANDIDATE_FORM_RECIPIENT_EMAIL : process.env.EMPLOYER_FORM_RECIPIENT_EMAIL
+  return perForm || process.env.FORM_RECIPIENT_EMAIL || formRecipients[kind]
 }
 
 function formatValue(value: unknown): string {
@@ -54,7 +60,7 @@ async function deliverByEmail(kind: FormKind, payload: Record<string, unknown>):
       from:
         process.env.RESEND_FROM_EMAIL ||
         `${company.name} website <noreply@${process.env.RESEND_EMAIL_DOMAIN || 'resend.dev'}>`,
-      to: [process.env.FORM_RECIPIENT_EMAIL || formRecipients[kind]],
+      to: [recipientFor(kind)],
       replyTo,
       subject: `[${company.name}] ${subjects[kind]}${name ? ` — ${name}` : ''}`,
       text,
