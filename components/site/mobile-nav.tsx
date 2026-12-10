@@ -13,11 +13,12 @@ import { useIsActive, type NavItem } from './nav-links'
 type Props = {
   locale: Locale
   items: NavItem[]
-  cta: NavItem
+  candidatesCta: NavItem
+  employersCta: NavItem
   labels: { open: string; close: string; nav: string; language: string }
 }
 
-export function MobileNav({ locale, items, cta, labels }: Props) {
+export function MobileNav({ locale, items, candidatesCta, employersCta, labels }: Props) {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
   const isActive = useIsActive()
@@ -45,7 +46,7 @@ export function MobileNav({ locale, items, cta, labels }: Props) {
   }, [open])
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button
         ref={buttonRef}
         type="button"
@@ -61,7 +62,7 @@ export function MobileNav({ locale, items, cta, labels }: Props) {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="fixed inset-x-0 top-[var(--header-height)] bottom-0 z-40 overflow-y-auto border-t bg-background"
+        className="fixed inset-x-0 top-[var(--header-height)] z-40 h-[calc(100dvh-var(--header-height))] overflow-y-auto border-t bg-background"
       >
         <div className="container-page flex flex-col gap-8 py-6">
           <nav aria-label={labels.nav}>
@@ -85,9 +86,14 @@ export function MobileNav({ locale, items, cta, labels }: Props) {
               })}
             </ul>
           </nav>
-          <Link href={cta.href} className={cn(buttonStyles.base, buttonStyles.primary, 'w-full py-3.5')}>
-            {cta.label}
-          </Link>
+          <div className="flex flex-col gap-3">
+            <Link href={candidatesCta.href} className={cn(buttonStyles.base, buttonStyles.primary, 'w-full py-3.5')}>
+              {candidatesCta.label}
+            </Link>
+            <Link href={employersCta.href} className={cn(buttonStyles.base, buttonStyles.outline, 'w-full py-3.5')}>
+              {employersCta.label}
+            </Link>
+          </div>
           <LanguageListInline locale={locale} label={labels.language} />
         </div>
       </div>

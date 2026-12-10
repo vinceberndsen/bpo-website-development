@@ -15,25 +15,30 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
     { href: localePath(locale, paths.about), label: dict.nav.about },
     { href: localePath(locale, paths.careers), label: dict.nav.careers },
   ]
-  const cta = { href: localePath(locale, paths.contact), label: dict.common.discussYourTeam }
+  const candidatesCta = { href: localePath(locale, paths.careers), label: dict.common.menuCandidates }
+  const employersCta = { href: `${localePath(locale, paths.contact)}#employers`, label: dict.common.menuEmployers }
 
   return (
     <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur-sm [--header-height:4.5rem]">
       <div className="container-page flex h-[var(--header-height)] items-center justify-between gap-6">
         <Logo href={localePath(locale)} />
-        <nav aria-label={dict.common.mainNav} className="hidden lg:block">
+        <nav aria-label={dict.common.mainNav} className="hidden xl:block">
           <DesktopNavLinks items={items} />
         </nav>
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-3 xl:flex">
           <LanguageSwitcher locale={locale} label={dict.common.language} selectLabel={dict.common.selectLanguage} />
-          <ButtonLink href={cta.href} className="py-2.5">
-            {cta.label}
+          <ButtonLink href={employersCta.href} variant="outline" className="whitespace-nowrap py-2.5">
+            {employersCta.label}
+          </ButtonLink>
+          <ButtonLink href={candidatesCta.href} className="whitespace-nowrap py-2.5">
+            {candidatesCta.label}
           </ButtonLink>
         </div>
         <MobileNav
           locale={locale}
           items={[...items, { href: localePath(locale, paths.contact), label: dict.nav.contact }]}
-          cta={cta}
+          candidatesCta={candidatesCta}
+          employersCta={employersCta}
           labels={{
             open: dict.common.openMenu,
             close: dict.common.closeMenu,

@@ -59,7 +59,7 @@ export default async function Page({ params }: PageProps<'/[locale]/contact'>) {
           </p>
         )}
       </div>
-      <div className="rounded-lg border bg-card p-6 shadow-sm sm:p-8 lg:col-span-7">
+      <div id="employers" className="scroll-mt-24 rounded-lg border bg-card p-6 shadow-sm sm:p-8 lg:col-span-7">
         <div className="mb-6 flex flex-col gap-2 border-b pb-6">
           <h2 className="font-serif text-2xl font-medium">{t.employers.title}</h2>
           <p className="leading-relaxed text-muted-foreground">{t.employers.intro}</p>

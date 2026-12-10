@@ -73,6 +73,8 @@ export const en = {
   common: {
     skipToContent: 'Skip to main content',
     discussYourTeam: brand.primaryCta,
+    menuCandidates: 'For new employees',
+    menuEmployers: 'For employers',
     exploreExpertise: brand.secondaryCta,
     seeHowItWorks: 'See how it works',
     homeLabel: `${company.name} — home`,
