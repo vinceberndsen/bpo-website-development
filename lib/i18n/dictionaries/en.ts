@@ -4,14 +4,16 @@
  * Brand messaging (descriptor, taglines, hero, CTAs) comes from lib/config/company.ts.
  *
  * Content rules for the candidate concept: no specific vacancies, employers, salaries, licences,
- * fee policy, placement numbers or testimonials unless the founder supplies verified details.
+ * placement numbers or testimonials unless the founder supplies verified details.
+ * Founder-confirmed: no candidate fees; employers are invoiced; many roles include a small
+ * relocation package (flights + first month in a hotel); candidate data kept max 24 months.
  */
 import { brandMessaging, company } from '@/lib/config/company'
 
 const brand = brandMessaging.en
 
 const vacancyNote =
-  'Opportunities depend on current employer vacancies. Salary, contract, relocation support and working model are set by the hiring employer and shared per vacancy.'
+  'Opportunities depend on current employer vacancies. Salary, contract and working model are set by the hiring employer and shared per vacancy. Many roles include a small relocation package covering flights and a first month in a hotel.'
 
 export const en = {
   brand,
@@ -253,11 +255,11 @@ export const en = {
         },
         {
           q: 'Does Relavique charge candidates a fee?',
-          a: 'Any fees, if applicable, will be confirmed to you in writing before any engagement.',
+          a: 'No. Relavique does not charge candidates anything. Our work is paid for by the employers we work with.',
         },
         {
           q: 'Is relocation support available?',
-          a: 'It depends on the employer and the vacancy. Any relocation support is set by the hiring employer and shared per vacancy. We can point you to practical information about moving.',
+          a: 'For many roles, yes: a small relocation package that covers your flights and your first month in a hotel. It is not available for every vacancy, so we confirm what is included for each role before you apply. We can also point you to practical information about moving.',
         },
         {
           q: 'How long does it take?',
@@ -269,7 +271,7 @@ export const en = {
         },
         {
           q: 'Can employers contact Relavique?',
-          a: 'Yes. Employers with real vacancies for multilingual professionals in Greece can contact us through the employer form on our contact page.',
+          a: 'Yes. Employers with real vacancies for multilingual professionals in Greece can contact us through the employer form on our contact page. We work with employers directly and invoice them for our services; candidates never pay.',
         },
       ],
     },
@@ -367,7 +369,7 @@ export const en = {
       },
       {
         title: 'If you are hired, prepare your move',
-        body: 'We point you to practical help for housing, registration, tax, banking and healthcare. Relocation support itself depends on the employer.',
+        body: 'We point you to practical help for housing, registration, tax, banking and healthcare. Many roles include a small relocation package covering flights and your first month in a hotel.',
       },
       {
         title: 'Settle in and build your life',
@@ -634,7 +636,10 @@ export const en = {
             heading: 'Who receives it',
             body: 'Form submissions are delivered by email using Resend, an email delivery provider, and the website is hosted by Vercel. Candidate details are shared with a specific employer only after the candidate agrees. A complete list of processors will be confirmed here after legal review.',
           },
-          { heading: 'How long we keep it', body: 'Retention periods will be defined and stated here after legal review.' },
+          {
+            heading: 'How long we keep it',
+            body: `Candidate data is kept for a maximum of 24 months, unless you ask us to delete it sooner. Employer enquiries are kept only as long as needed to handle the enquiry and any resulting business relationship. To request deletion, email ${company.legal.privacyContact}.`,
+          },
           {
             heading: 'Your rights',
             body: `Depending on applicable law, you may have rights to access, correct, delete or restrict the use of your data, to withdraw consent, and to complain to a supervisory authority (in Belgium, the Data Protection Authority). To exercise your rights, email ${company.legal.privacyContact}.`,
@@ -660,7 +665,7 @@ export const en = {
           { heading: 'Legal basis', body: 'The legal basis for recruitment processing will be documented here after legal review.' },
           {
             heading: 'Retention',
-            body: 'The retention period is to be confirmed after legal review and will be stated here. You can ask us to delete your details at any time.',
+            body: `We keep your details for a maximum of 24 months, so we can match you with vacancies that open later. You can ask us to delete them sooner at any time by emailing ${company.legal.privacyContact}.`,
           },
           {
             heading: 'Your rights',

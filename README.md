@@ -94,12 +94,15 @@ Canonical URLs, hreflang, sitemap entries and `robots.txt` allow-rules are produ
 - [x] `NEXT_PUBLIC_SITE_URL=https://www.relavique.com` set for Production.
 - [ ] Review and merge `relavique-career-concept` (career concept) into `main`.
 - [ ] Legal: confirm with an adviser whether Greek placement activity requires authorisation (e.g. private employment agency registration) and do not start placements until any requirement is met.
-- [ ] Legal: confirm candidate fee policy before mentioning it anywhere (currently the site only says fees, if any, are confirmed before any engagement).
-- [ ] Legal: confirm candidate-data retention period and update the recruitment privacy notice.
-- [ ] Confirm whether employers will be invoiced and by which entity (Belgian entity now, Greek IKE later).
+- [x] Candidate fee policy confirmed: candidates pay nothing (stated in the FAQ).
+- [x] Relocation confirmed: many roles include a small package (flights + first month in a hotel), confirmed per vacancy.
+- [x] Candidate-data retention confirmed: maximum 24 months unless deletion is requested (both privacy notices).
+- [x] Employers are invoiced by Relavique's company (Belgian entity now; switch to the Greek IKE when it is registered).
+- [ ] Founder to review the reworded About-page background text.
 - [ ] Confirm `robots.txt` allows crawling and `sitemap.xml` lists only the English pages.
 - [x] Proton mailboxes active: `hello@` (general + business enquiries), `careers@` (candidate registrations), `privacy@` (privacy requests), `vincent@` (personal, not published on the site).
-- [ ] Decide the form recipient (currently the default in `company.ts`) and send one test enquiry and one test candidate registration on production.
+- [x] Form recipients confirmed: candidate registrations → `careers@`, employer enquiries → `hello@` (set in `company.ts`).
+- [ ] Send one test enquiry and one test candidate registration on production.
 - [ ] Confirm the exact registered name of the Belgian corporation against the Crossroads Bank for Enterprises (KBO) record, then review the legal pages (privacy, recruitment privacy, cookies, company information) with an adviser.
 - [ ] Review all English copy and photography.
 - [ ] Check desktop and mobile layouts on real devices.
